@@ -60,7 +60,7 @@ export default () => {
           id="foo"
           name="checked[]"
           value="foo"
-          onChange={(e) =>
+          onInput={(e) =>
             form.setData(
               'checked',
               e.currentTarget.checked
@@ -78,7 +78,7 @@ export default () => {
           id="bar"
           name="checked[]"
           value="bar"
-          onChange={(e) =>
+          onInput={(e) =>
             form.setData(
               'checked',
               e.currentTarget.checked
@@ -96,7 +96,7 @@ export default () => {
           id="baz"
           name="checked[]"
           value="baz"
-          onChange={(e) =>
+          onInput={(e) =>
             form.setData(
               'checked',
               e.currentTarget.checked
@@ -135,7 +135,7 @@ export default () => {
           id="tag-0"
           name="organization.repo.tags[]"
           value="v0.1"
-          onChange={(e) =>
+          onInput={(e) =>
             form.setData(
               'organization.repo.tags',
               e.currentTarget.checked
@@ -153,7 +153,7 @@ export default () => {
           id="tag-1"
           name="organization.repo.tags[]"
           value="v0.2"
-          onChange={(e) =>
+          onInput={(e) =>
             form.setData(
               'organization.repo.tags',
               e.currentTarget.checked
@@ -171,7 +171,7 @@ export default () => {
           id="tag-2"
           name="organization.repo.tags[]"
           value="v0.3"
-          onChange={(e) =>
+          onInput={(e) =>
             form.setData(
               'organization.repo.tags',
               e.currentTarget.checked

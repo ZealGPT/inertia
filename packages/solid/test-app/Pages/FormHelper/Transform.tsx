@@ -41,7 +41,7 @@ export default () => {
           type="checkbox"
           id="remember"
           name="remember"
-          onChange={(e) => form.setData('remember', e.currentTarget.checked)}
+          onInput={(e) => form.setData('remember', e.currentTarget.checked)}
           checked={form.data.remember}
         />
       </label>

@@ -19,7 +19,7 @@ export default () => {
           id="remember"
           name="remember"
           checked={remember()}
-          onChange={(e) => setRemember(e.currentTarget.checked)}
+          onInput={(e) => setRemember(e.currentTarget.checked)}
         />
       </label>
       <label>

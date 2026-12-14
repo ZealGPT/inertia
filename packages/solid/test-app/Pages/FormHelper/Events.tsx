@@ -383,7 +383,7 @@ export default () => {
         type="checkbox"
         class="remember-input"
         checked={form.data.remember}
-        onChange={(e) => form.setData('remember', e.currentTarget.checked)}
+        onInput={(e) => form.setData('remember', e.currentTarget.checked)}
       />
     </div>
   )
