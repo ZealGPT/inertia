@@ -55,6 +55,7 @@ type ChainEntry = {
   key: number | null
   isPage: boolean
   name?: string
+  props?: Record<string, unknown>
 }
 
 const emptyLayoutProps = {
@@ -192,9 +193,6 @@ export default function App<SharedProps extends PageProps = PageProps>(
 
   onCleanup(() => listeners.forEach((remove) => remove()))
 
-  // Static props from the layout definition, e.g. `[Layout, { title: 'Users' }]`
-  let layoutDefinitions: LayoutDefinition<SolidComponent>[] = []
-
   const resolveLayouts = (component: SolidComponent): LayoutDefinition<SolidComponent>[] => {
     let effectiveLayout: unknown
     let callbackProps: Record<string, unknown> | null = null
@@ -241,19 +239,17 @@ export default function App<SharedProps extends PageProps = PageProps>(
     const { component, key } = current()
 
     if (!component) {
-      layoutDefinitions = []
-
       return []
     }
 
-    layoutDefinitions = resolveLayouts(component)
-
     return [
-      ...layoutDefinitions.map((layout) => ({
+      ...resolveLayouts(component).map((layout) => ({
         component: layout.component,
         key: null,
         isPage: false,
         name: layout.name,
+        // Static props from the layout definition, e.g. `[Layout, { title: 'Users' }]`
+        props: layout.props,
       })),
       { component, key, isPage: true },
     ]
@@ -283,7 +279,7 @@ export default function App<SharedProps extends PageProps = PageProps>(
           resolved.component,
           merge(
             page.props,
-            () => (chain(), layoutDefinitions[index]?.props ?? {}),
+            () => chain()[index]?.props ?? {},
             () => layoutProps().shared,
             () => (resolved.name ? layoutProps().named[resolved.name] || {} : {}),
             {

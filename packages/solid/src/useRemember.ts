@@ -1,6 +1,6 @@
 import { router } from '@inertiajs/core'
 import { type Accessor } from 'solid-js'
-import { createCell } from './reactive'
+import { createCell, isServer } from './reactive'
 
 export type RememberSetter<State> = (value: State | ((previous: State) => State)) => void
 
@@ -22,7 +22,7 @@ export default function useRemember<State>(
     router.remember(next, key)
   }
 
-  if (restored === undefined && typeof window !== 'undefined') {
+  if (restored === undefined && !isServer) {
     router.remember(initialState, key)
   }
 

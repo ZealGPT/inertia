@@ -1,11 +1,12 @@
 import { createInertiaApp, type ResolvedComponent } from '@inertiajs/solid'
 import createServer from '@inertiajs/solid/server'
-import { renderToString } from '@solidjs/web'
+import { renderToStream } from '@solidjs/web'
 
 createServer((page) =>
   createInertiaApp({
     page,
-    render: renderToString,
+    // Awaiting the stream resolves with the full markup once async data has settled
+    render: (app) => renderToStream(app),
     serverHead: (page) => page.props.head as string[],
     resolve: (name) => {
       const pages = import.meta.glob<ResolvedComponent>('./Pages/SSR/**/*.tsx', { eager: true })

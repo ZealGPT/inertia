@@ -2194,6 +2194,26 @@ app.get('/svelte/props-and-page-store', (req, res) =>
   inertia.render(req, res, { component: 'Svelte/PropsAndPageStore', props: { foo: req.query.foo || 'default' } }),
 )
 
+app.get('/solid/fine-grained', (req, res) => {
+  const items = [
+    { id: 1, name: 'One' },
+    { id: 2, name: 'Two' },
+    { id: 3, name: 'Three' },
+  ]
+
+  inertia.render(req, res, {
+    component: 'Solid/FineGrained',
+    props: {
+      foo: req.query.foo || 'default',
+      untouched: 'same',
+      items: req.query.order === 'reversed' ? items.reverse() : items,
+    },
+  })
+})
+
+app.get('/solid/arrow-layout', (req, res) => inertia.render(req, res, { component: 'Solid/ArrowLayout' }))
+app.get('/solid/array-layout', (req, res) => inertia.render(req, res, { component: 'Solid/ArrayLayout' }))
+
 app.get('/remember/users', (req, res) => {
   const users = [
     { id: 1, name: 'User One', email: 'user1@example.com' },

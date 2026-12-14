@@ -42,7 +42,9 @@ type SolidWithApp<SharedProps extends PageProps> = (
   options: { ssr: boolean; page: Page<SharedProps> },
 ) => JSX.Element
 
-type RenderToString = (app: AppFactory) => string
+// Solid's `renderToString` is synchronous. Awaiting `renderToStream(app)` resolves with the
+// complete markup once async data has settled, so the renderer may also return a promise.
+type RenderToString = (app: AppFactory) => string | PromiseLike<string>
 
 type InertiaAppOptionsForCSR<SharedProps extends PageProps> = CreateInertiaAppOptionsForCSR<
   SharedProps,
@@ -184,7 +186,7 @@ export default async function createInertiaApp<SharedProps extends PageProps = P
         app = withApp ? () => withApp(inertiaApp, { ssr: true, page }) : inertiaApp
       }
 
-      const html = renderApp(app)
+      const html = await renderApp(app)
       const body = buildSSRBody(id, page, html)
 
       return { head: [...head, hydrationScript()], body }
@@ -242,7 +244,7 @@ export default async function createInertiaApp<SharedProps extends PageProps = P
   }
 
   if (isServer && render && app) {
-    const html = render(app)
+    const html = await render(app)
     const body = buildSSRBody(id, initialPage, html)
 
     return { head: [...head, hydrationScript()], body }
