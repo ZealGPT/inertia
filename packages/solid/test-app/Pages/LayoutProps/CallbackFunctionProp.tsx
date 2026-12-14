@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/solid";
+import { Link } from '@inertiajs/solid'
 
 const CallbackFunctionProp = () => {
   return (
@@ -9,13 +9,13 @@ const CallbackFunctionProp = () => {
         <Link href="/layout-props/basic">Go to Basic Page</Link>
       </nav>
     </div>
-  );
-};
+  )
+}
 
 CallbackFunctionProp.layout = () => ({
-  title: "Function Prop Title",
+  title: 'Function Prop Title',
   showSidebar: false,
   formatName: (name: string) => `Hello, ${name}`,
-});
+})
 
-export default CallbackFunctionProp;
+export default CallbackFunctionProp

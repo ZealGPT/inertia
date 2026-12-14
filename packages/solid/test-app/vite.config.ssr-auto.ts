@@ -1,6 +1,6 @@
-import inertia from "@inertiajs/vite";
-import solid from "@solidjs/vite-plugin";
-import { defineConfig } from "vite";
+import inertia from '@inertiajs/vite'
+import solid from '@solidjs/vite-plugin'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
   build: {
@@ -9,7 +9,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": __dirname,
+      '@': __dirname,
     },
   },
   plugins: [
@@ -20,4 +20,4 @@ export default defineConfig({
     }),
     solid({ ssr: true }),
   ],
-});
+})

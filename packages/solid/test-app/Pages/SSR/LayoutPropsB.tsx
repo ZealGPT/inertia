@@ -1,13 +1,13 @@
-import SSRLayout from "../../Layouts/SSRLayout";
+import SSRLayout from '../../Layouts/SSRLayout'
 
 const LayoutPropsB = () => {
   return (
     <div>
       <p data-testid="page-content">Page B Content</p>
     </div>
-  );
-};
+  )
+}
 
-LayoutPropsB.layout = SSRLayout;
+LayoutPropsB.layout = SSRLayout
 
-export default LayoutPropsB;
+export default LayoutPropsB

@@ -1,14 +1,14 @@
-import { useForm } from "@inertiajs/solid";
-import { NamedInputEvent } from "laravel-precognition";
+import { useForm } from '@inertiajs/solid'
+import { NamedInputEvent } from 'laravel-precognition'
 
 export default () => {
   const form = useForm({
-    name: "",
-    email: "",
-    company: "",
+    name: '',
+    email: '',
+    company: '',
   })
-    .withPrecognition("post", "/precognition/default")
-    .setValidationTimeout(100);
+    .withPrecognition('post', '/precognition/default')
+    .setValidationTimeout(100)
 
   return (
     <div>
@@ -19,11 +19,11 @@ export default () => {
           value={form.data.name}
           name="name"
           placeholder="Name"
-          onInput={(e) => form.setData("name", e.currentTarget.value)}
-          onBlur={() => form.validate("name")}
+          onInput={(e) => form.setData('name', e.currentTarget.value)}
+          onBlur={() => form.validate('name')}
         />
-        {form.invalid("name") && <p id="name-error">{form.errors.name}</p>}
-        {form.valid("name") && <p id="name-valid">Name is valid!</p>}
+        {form.invalid('name') && <p id="name-error">{form.errors.name}</p>}
+        {form.valid('name') && <p id="name-valid">Name is valid!</p>}
       </div>
 
       <div>
@@ -31,11 +31,11 @@ export default () => {
           value={form.data.email}
           name="email"
           placeholder="Email"
-          onInput={(e) => form.setData("email", e.currentTarget.value)}
-          onBlur={() => form.validate("email")}
+          onInput={(e) => form.setData('email', e.currentTarget.value)}
+          onBlur={() => form.validate('email')}
         />
-        {form.invalid("email") && <p id="email-error">{form.errors.email}</p>}
-        {form.valid("email") && <p id="email-valid">Email is valid!</p>}
+        {form.invalid('email') && <p id="email-error">{form.errors.email}</p>}
+        {form.valid('email') && <p id="email-valid">Email is valid!</p>}
       </div>
 
       <div>
@@ -44,74 +44,54 @@ export default () => {
           name="company"
           placeholder="Company"
           onFocus={(e) => {
-            const event = e as any as NamedInputEvent; // eslint-disable-line @typescript-eslint/no-explicit-any
-            form.forgetError(event);
-            form.touch(event);
+            const event = e as any as NamedInputEvent // eslint-disable-line @typescript-eslint/no-explicit-any
+            form.forgetError(event)
+            form.touch(event)
           }}
-          onInput={(e) => form.setData("company", e.currentTarget.value)}
-          onBlur={() => form.validate("company")}
+          onInput={(e) => form.setData('company', e.currentTarget.value)}
+          onBlur={() => form.validate('company')}
         />
-        {form.invalid("company") && (
-          <p id="company-error">{form.errors.company}</p>
-        )}
-        {form.valid("company") && <p id="company-valid">company is valid!</p>}
+        {form.invalid('company') && <p id="company-error">{form.errors.company}</p>}
+        {form.valid('company') && <p id="company-valid">company is valid!</p>}
       </div>
 
       {form.validating && <p id="validating">Validating...</p>}
 
       {/* Test compatibility methods */}
-      <div style={{ "margin-top": "20px" }}>
+      <div style={{ 'margin-top': '20px' }}>
         <button
           type="button"
           id="test-setErrors"
           onClick={() =>
             form.setErrors({
-              name: "setErrors test",
-              email: "setErrors email test",
-              company: "setErrors company test",
+              name: 'setErrors test',
+              email: 'setErrors email test',
+              company: 'setErrors company test',
             })
           }
         >
           Test setErrors()
         </button>
 
-        <button
-          type="button"
-          id="test-forgetError"
-          onClick={() => form.forgetError("name")}
-        >
+        <button type="button" id="test-forgetError" onClick={() => form.forgetError('name')}>
           Test forgetError()
         </button>
 
-        <button
-          type="button"
-          id="test-touch-array"
-          onClick={() => form.touch(["name", "email"])}
-        >
+        <button type="button" id="test-touch-array" onClick={() => form.touch(['name', 'email'])}>
           Test touch([])
         </button>
 
-        <button
-          type="button"
-          id="test-touch-spread"
-          onClick={() => form.touch("name", "email")}
-        >
+        <button type="button" id="test-touch-spread" onClick={() => form.touch('name', 'email')}>
           Test touch(...args)
         </button>
       </div>
 
-      <div style={{ "margin-top": "20px" }}>
-        <p id="touched-name">
-          Name touched: {form.touched("name") ? "yes" : "no"}
-        </p>
-        <p id="touched-email">
-          Email touched: {form.touched("email") ? "yes" : "no"}
-        </p>
-        <p id="touched-company">
-          Company touched: {form.touched("company") ? "yes" : "no"}
-        </p>
-        <p id="touched-any">Any touched: {form.touched() ? "yes" : "no"}</p>
+      <div style={{ 'margin-top': '20px' }}>
+        <p id="touched-name">Name touched: {form.touched('name') ? 'yes' : 'no'}</p>
+        <p id="touched-email">Email touched: {form.touched('email') ? 'yes' : 'no'}</p>
+        <p id="touched-company">Company touched: {form.touched('company') ? 'yes' : 'no'}</p>
+        <p id="touched-any">Any touched: {form.touched() ? 'yes' : 'no'}</p>
       </div>
     </div>
-  );
-};
+  )
+}

@@ -1,17 +1,17 @@
-import { Link, usePage } from "@inertiajs/solid";
-import SiteLayout from "@/Layouts/SiteLayout";
+import { Link, usePage } from '@inertiajs/solid'
+import SiteLayout from '@/Layouts/SiteLayout'
 
 const PageB = () => {
-  window._inertia_page_props = usePage().props;
+  window._inertia_page_props = usePage().props
 
   return (
     <div>
       <span class="text">Simple Persistent Layout - Page B</span>
       <Link href="/persistent-layouts/shorthand/simple/page-a">Page A</Link>
     </div>
-  );
-};
+  )
+}
 
-PageB.layout = [SiteLayout];
+PageB.layout = [SiteLayout]
 
-export default PageB;
+export default PageB

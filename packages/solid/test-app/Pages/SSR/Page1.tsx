@@ -1,12 +1,8 @@
-import { Link, usePage } from "@inertiajs/solid";
-import { For } from "solid-js";
+import { Link, usePage } from '@inertiajs/solid'
+import { For } from 'solid-js'
 
-export default (props: {
-  user: { name: string; email: string };
-  items: string[];
-  count: number;
-}) => {
-  const page = usePage();
+export default (props: { user: { name: string; email: string }; items: string[]; count: number }) => {
+  const page = usePage()
 
   return (
     <div>
@@ -20,9 +16,7 @@ export default (props: {
       </div>
 
       <ul data-testid="items-list">
-        <For each={props.items}>
-          {(item) => <li data-testid="item">{item}</li>}
-        </For>
+        <For each={props.items}>{(item) => <li data-testid="item">{item}</li>}</For>
       </ul>
 
       <p data-testid="count">Count: {props.count}</p>
@@ -34,5 +28,5 @@ export default (props: {
         Navigate to WhenMounted page
       </Link>
     </div>
-  );
-};
+  )
+}

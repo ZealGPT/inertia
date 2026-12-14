@@ -1,22 +1,16 @@
-import { Link } from "@inertiajs/solid";
-import { createSignal } from "solid-js";
+import { Link } from '@inertiajs/solid'
+import { createSignal } from 'solid-js'
 
 export default () => {
-  const [name, setName] = createSignal("");
-  const [remember, setRemember] = createSignal(false);
-  const [untracked, setUntracked] = createSignal("");
+  const [name, setName] = createSignal('')
+  const [remember, setRemember] = createSignal(false)
+  const [untracked, setUntracked] = createSignal('')
 
   return (
     <div>
       <label>
         Full Name
-        <input
-          type="text"
-          id="name"
-          name="full_name"
-          value={name()}
-          onInput={(e) => setName(e.currentTarget.value)}
-        />
+        <input type="text" id="name" name="full_name" value={name()} onInput={(e) => setName(e.currentTarget.value)} />
       </label>
       <label>
         Remember Me
@@ -43,5 +37,5 @@ export default () => {
         Navigate away
       </Link>
     </div>
-  );
-};
+  )
+}

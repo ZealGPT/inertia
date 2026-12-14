@@ -4,8 +4,6 @@ export default (props: { big: bigint; nested: { deep: bigint[] } }) => (
 
     <p data-testid="big">big: {String(props.big)}</p>
     <p data-testid="big-type">type: {typeof props.big}</p>
-    <p data-testid="nested">
-      nested: {props.nested.deep.map(String).join(",")}
-    </p>
+    <p data-testid="nested">nested: {props.nested.deep.map(String).join(',')}</p>
   </div>
-);
+)

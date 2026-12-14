@@ -1,5 +1,5 @@
-import { InfiniteScroll } from "@inertiajs/solid";
-import { For } from "solid-js";
+import { InfiniteScroll } from '@inertiajs/solid'
+import { For } from 'solid-js'
 
 export default (props: { users: { data: { id: number; name: string }[] } }) => {
   return (
@@ -9,19 +9,13 @@ export default (props: { users: { data: { id: number; name: string }[] } }) => {
       <InfiniteScroll
         data="users"
         manual
-        previous={(slot) => (
-          <p data-testid="has-previous">
-            Has previous: {slot.hasMore.toString()}
-          </p>
-        )}
-        next={(slot) => (
-          <p data-testid="has-next">Has next: {slot.hasMore.toString()}</p>
-        )}
+        previous={(slot) => <p data-testid="has-previous">Has previous: {slot.hasMore.toString()}</p>}
+        next={(slot) => <p data-testid="has-next">Has next: {slot.hasMore.toString()}</p>}
       >
         <For each={props.users.data} keyed={(user) => user.id}>
           {(user) => <div data-testid="user">{user().name}</div>}
         </For>
       </InfiniteScroll>
     </div>
-  );
-};
+  )
+}

@@ -1,43 +1,43 @@
-import { useForm, usePage } from "@inertiajs/solid";
+import { useForm, usePage } from '@inertiajs/solid'
 
 export default () => {
   const form = useForm({
-    name: "foo",
-    handle: "example",
+    name: 'foo',
+    handle: 'example',
     remember: false,
-  });
+  })
 
-  const page = usePage();
+  const page = usePage()
 
   const submit = () => {
-    form.post(page.url);
-  };
+    form.post(page.url)
+  }
 
   const submitAndReset = () => {
-    form.post("/form-helper/data/redirect-back", {
+    form.post('/form-helper/data/redirect-back', {
       onSuccess: () => form.reset(),
-    });
-  };
+    })
+  }
 
   const resetAll = () => {
-    form.reset();
-  };
+    form.reset()
+  }
 
   const resetOne = () => {
-    form.reset("handle");
-  };
+    form.reset('handle')
+  }
 
   const reassign = () => {
-    form.setDefaults();
-  };
+    form.setDefaults()
+  }
 
   const reassignObject = () => {
-    form.setDefaults({ handle: "updated handle", remember: true });
-  };
+    form.setDefaults({ handle: 'updated handle', remember: true })
+  }
 
   const reassignSingle = () => {
-    form.setDefaults("name", "single value");
-  };
+    form.setDefaults('name', 'single value')
+  }
 
   return (
     <div>
@@ -47,7 +47,7 @@ export default () => {
           type="text"
           id="name"
           name="name"
-          onInput={(e) => form.setData("name", e.currentTarget.value)}
+          onInput={(e) => form.setData('name', e.currentTarget.value)}
           value={form.data.name}
         />
       </label>
@@ -58,26 +58,22 @@ export default () => {
           type="text"
           id="handle"
           name="handle"
-          onInput={(e) => form.setData("handle", e.currentTarget.value)}
+          onInput={(e) => form.setData('handle', e.currentTarget.value)}
           value={form.data.handle}
         />
       </label>
-      {form.errors.handle && (
-        <span class="handle_error">{form.errors.handle}</span>
-      )}
+      {form.errors.handle && <span class="handle_error">{form.errors.handle}</span>}
       <label>
         Remember Me
         <input
           type="checkbox"
           id="remember"
           name="remember"
-          onChange={(e) => form.setData("remember", e.currentTarget.checked)}
+          onChange={(e) => form.setData('remember', e.currentTarget.checked)}
           checked={form.data.remember}
         />
       </label>
-      {form.errors.remember && (
-        <span class="remember_error">{form.errors.remember}</span>
-      )}
+      {form.errors.remember && <span class="remember_error">{form.errors.remember}</span>}
 
       <button onClick={submit} class="submit">
         Submit form
@@ -104,9 +100,7 @@ export default () => {
         Reassign single default
       </button>
 
-      <span class="errors-status">
-        Form has {form.hasErrors ? "" : "no "}errors
-      </span>
+      <span class="errors-status">Form has {form.hasErrors ? '' : 'no '}errors</span>
     </div>
-  );
-};
+  )
+}

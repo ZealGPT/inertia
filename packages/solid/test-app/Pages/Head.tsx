@@ -1,8 +1,8 @@
-import { Head } from "@inertiajs/solid";
+import { Head } from '@inertiajs/solid'
 
 // Solid follows the DOM for attribute values (`undefined`, `null` and `false` remove
 // the attribute, `true` sets it without a value), so other types are passed as strings
-const value = (content: unknown) => String(content);
+const value = (content: unknown) => String(content)
 
 export default () => {
   return (
@@ -21,7 +21,7 @@ export default () => {
         <meta name="unicode" content="Hélló! 🎉" />
       </Head>
 
-      <h1 style={{ "font-size": "40px" }}>Head Component</h1>
+      <h1 style={{ 'font-size': '40px' }}>Head Component</h1>
     </>
-  );
-};
+  )
+}

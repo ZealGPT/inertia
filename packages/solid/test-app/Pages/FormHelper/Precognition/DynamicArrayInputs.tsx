@@ -1,21 +1,21 @@
-import { useForm } from "@inertiajs/solid";
-import { For } from "solid-js";
+import { useForm } from '@inertiajs/solid'
+import { For } from 'solid-js'
 
 export default () => {
   const form = useForm({
     items: [] as Array<{ name: string }>,
   })
-    .withPrecognition("post", "/precognition/dynamic-array-inputs")
-    .setValidationTimeout(100);
+    .withPrecognition('post', '/precognition/dynamic-array-inputs')
+    .setValidationTimeout(100)
 
   function addItem() {
-    form.setData("items", [...form.data.items, { name: "" }]);
+    form.setData('items', [...form.data.items, { name: '' }])
   }
 
   function updateItem(index: number, value: string) {
-    const items = [...form.data.items];
-    items[index] = { name: value };
-    form.setData("items", items);
+    const items = [...form.data.items]
+    items[index] = { name: value }
+    form.setData('items', items)
   }
 
   return (
@@ -35,9 +35,7 @@ export default () => {
               onBlur={() => form.validate(`items.${idx()}.name`)}
             />
             {form.invalid(`items.${idx()}.name`) && (
-              <p id={`items.${idx()}.name-error`}>
-                {form.errors[`items.${idx()}.name`]}
-              </p>
+              <p id={`items.${idx()}.name-error`}>{form.errors[`items.${idx()}.name`]}</p>
             )}
             {form.valid(`items.${idx()}.name`) && <p>Valid!</p>}
           </div>
@@ -46,5 +44,5 @@ export default () => {
 
       {form.validating && <p>Validating...</p>}
     </div>
-  );
-};
+  )
+}

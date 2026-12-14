@@ -1,4 +1,4 @@
-import { Head } from "@inertiajs/solid";
+import { Head } from '@inertiajs/solid'
 
 export default () => {
   return (
@@ -7,7 +7,7 @@ export default () => {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <h1 style={{ "font-size": "40px" }}>Head Component</h1>
+      <h1 style={{ 'font-size': '40px' }}>Head Component</h1>
     </>
-  );
-};
+  )
+}

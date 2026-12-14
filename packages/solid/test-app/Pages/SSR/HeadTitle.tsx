@@ -1,4 +1,4 @@
-import { Head } from "@inertiajs/solid";
+import { Head } from '@inertiajs/solid'
 
 export default () => {
   return (
@@ -8,5 +8,5 @@ export default () => {
         <p>SSR head title test</p>
       </div>
     </>
-  );
-};
+  )
+}

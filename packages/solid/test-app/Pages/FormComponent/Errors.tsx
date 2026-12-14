@@ -1,14 +1,12 @@
-import { Form } from "@inertiajs/solid";
-import { createSignal, Show } from "solid-js";
+import { Form } from '@inertiajs/solid'
+import { createSignal, Show } from 'solid-js'
 
 export default () => {
-  const [errorBag, setErrorBag] = createSignal<string | null>(null);
+  const [errorBag, setErrorBag] = createSignal<string | null>(null)
 
   return (
     <Form
-      action={
-        errorBag() ? "/form-component/errors/bag" : "/form-component/errors"
-      }
+      action={errorBag() ? '/form-component/errors/bag' : '/form-component/errors'}
       method="post"
       errorBag={errorBag()}
     >
@@ -37,8 +35,8 @@ export default () => {
               type="button"
               onClick={() =>
                 form.setError({
-                  name: "The name field is required.",
-                  handle: "The handle field is invalid.",
+                  name: 'The name field is required.',
+                  handle: 'The handle field is invalid.',
                 })
               }
             >
@@ -47,10 +45,10 @@ export default () => {
             <button type="button" onClick={() => form.clearErrors()}>
               Clear Errors
             </button>
-            <button type="button" onClick={() => form.clearErrors("name")}>
+            <button type="button" onClick={() => form.clearErrors('name')}>
               Clear Name Error
             </button>
-            <button type="button" onClick={() => setErrorBag("bag")}>
+            <button type="button" onClick={() => setErrorBag('bag')}>
               Use Error Bag
             </button>
           </div>
@@ -59,5 +57,5 @@ export default () => {
         </>
       )}
     </Form>
-  );
-};
+  )
+}

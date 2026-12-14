@@ -1,9 +1,9 @@
-import { resolve } from "path";
-import inertia from "@inertiajs/vite";
-import solid from "@solidjs/vite-plugin";
-import { defineConfig } from "vite";
+import { resolve } from 'path'
+import inertia from '@inertiajs/vite'
+import solid from '@solidjs/vite-plugin'
+import { defineConfig } from 'vite'
 
-const isSSR = process.argv.includes("--ssr");
+const isSSR = process.argv.includes('--ssr')
 
 export default defineConfig({
   build: {
@@ -11,16 +11,16 @@ export default defineConfig({
     emptyOutDir: !isSSR,
     rollupOptions: {
       input: {
-        main: resolve(__dirname, "index.html"),
-        auto: resolve(__dirname, "index-auto.html"),
+        main: resolve(__dirname, 'index.html'),
+        auto: resolve(__dirname, 'index-auto.html'),
       },
     },
   },
   resolve: {
     alias: {
-      "@": __dirname,
+      '@': __dirname,
     },
   },
   // The server-rendered pages are hydrated, so both builds compile hydratable output
   plugins: [inertia(), solid({ ssr: true })],
-});
+})

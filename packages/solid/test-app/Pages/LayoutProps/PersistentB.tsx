@@ -1,6 +1,6 @@
-import { Link } from "@inertiajs/solid";
-import AppLayout from "../../Layouts/AppLayout";
-import ContentLayout from "../../Layouts/ContentLayout";
+import { Link } from '@inertiajs/solid'
+import AppLayout from '../../Layouts/AppLayout'
+import ContentLayout from '../../Layouts/ContentLayout'
 
 const PersistentB = () => {
   return (
@@ -11,12 +11,12 @@ const PersistentB = () => {
         <Link href="/layout-props/persistent-a">Go to Page A</Link>
       </nav>
     </div>
-  );
-};
+  )
+}
 
 PersistentB.layout = {
-  app: [AppLayout, { title: "Persistent Page B" }],
-  content: [ContentLayout, { padding: "xl" }],
-};
+  app: [AppLayout, { title: 'Persistent Page B' }],
+  content: [ContentLayout, { padding: 'xl' }],
+}
 
-export default PersistentB;
+export default PersistentB

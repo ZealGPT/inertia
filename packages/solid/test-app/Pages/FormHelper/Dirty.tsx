@@ -1,47 +1,47 @@
-import { useForm } from "@inertiajs/solid";
+import { useForm } from '@inertiajs/solid'
 
 export default () => {
-  const form = useForm({ name: "foo", foo: [] as string[] });
+  const form = useForm({ name: 'foo', foo: [] as string[] })
 
   const submit = () => {
-    form.post("");
-  };
+    form.post('')
+  }
 
   const defaults = () => {
-    form.setDefaults();
-  };
+    form.setDefaults()
+  }
 
   const dataAndDefaults = () => {
-    pushValue();
-    defaults();
-  };
+    pushValue()
+    defaults()
+  }
 
   const pushValue = () => {
-    form.setData("foo", [...form.data.foo, "bar"]);
-  };
+    form.setData('foo', [...form.data.foo, 'bar'])
+  }
 
   const submitAndSetDefaults = () => {
-    form.post("/form-helper/dirty/redirect-back", {
+    form.post('/form-helper/dirty/redirect-back', {
       onSuccess: () => form.setDefaults(),
-    });
-  };
+    })
+  }
 
   const submitAndSetCustomDefaults = () => {
-    form.post("/form-helper/dirty/redirect-back", {
-      onSuccess: () => form.setDefaults({ name: "Custom Default", foo: [] }),
-    });
-  };
+    form.post('/form-helper/dirty/redirect-back', {
+      onSuccess: () => form.setDefaults({ name: 'Custom Default', foo: [] }),
+    })
+  }
 
   return (
     <div>
-      <div>Form is {form.isDirty ? "dirty" : "clean"}</div>
+      <div>Form is {form.isDirty ? 'dirty' : 'clean'}</div>
       <label>
         Full Name
         <input
           type="text"
           id="name"
           name="name"
-          onInput={(e) => form.setData("name", e.currentTarget.value)}
+          onInput={(e) => form.setData('name', e.currentTarget.value)}
           value={form.data.name}
         />
       </label>
@@ -64,12 +64,9 @@ export default () => {
         Submit and setDefaults
       </button>
 
-      <button
-        onClick={submitAndSetCustomDefaults}
-        class="submit-and-set-custom-defaults"
-      >
+      <button onClick={submitAndSetCustomDefaults} class="submit-and-set-custom-defaults">
         Submit and setDefaults custom
       </button>
     </div>
-  );
-};
+  )
+}

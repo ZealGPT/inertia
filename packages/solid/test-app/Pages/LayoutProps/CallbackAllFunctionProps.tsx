@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/solid";
+import { Link } from '@inertiajs/solid'
 
 const CallbackAllFunctionProps = () => {
   return (
@@ -9,12 +9,12 @@ const CallbackAllFunctionProps = () => {
         <Link href="/layout-props/basic">Go to Basic Page</Link>
       </nav>
     </div>
-  );
-};
+  )
+}
 
 CallbackAllFunctionProps.layout = () => ({
   formatTitle: (name: string) => `Profile: ${name}`,
   formatDate: (date: string) => new Date(date).toLocaleDateString(),
-});
+})
 
-export default CallbackAllFunctionProps;
+export default CallbackAllFunctionProps

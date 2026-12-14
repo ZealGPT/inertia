@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/solid";
+import { Link } from '@inertiajs/solid'
 
 export default () => {
   return (
@@ -6,5 +6,5 @@ export default () => {
       <span id="text">DefaultLayout/CallbackExcluded</span>
       <Link href="/default-layout">Back to Index</Link>
     </div>
-  );
-};
+  )
+}

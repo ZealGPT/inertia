@@ -1,24 +1,24 @@
-import { Deferred, Link, usePage } from "@inertiajs/solid";
+import { Deferred, Link, usePage } from '@inertiajs/solid'
 
-type Props = { baz?: string; qux?: string };
+type Props = { baz?: string; qux?: string }
 
 const Baz = () => {
-  const page = usePage<Props>();
+  const page = usePage<Props>()
 
-  return <>{page.props.baz}</>;
-};
+  return <>{page.props.baz}</>
+}
 
 const Qux = () => {
-  const page = usePage<Props>();
+  const page = usePage<Props>()
 
-  return <>{page.props.qux}</>;
-};
+  return <>{page.props.qux}</>
+}
 
 const Both = () => {
-  const page = usePage<Props>();
+  const page = usePage<Props>()
 
-  return <>{`both ${page.props.baz} and ${page.props.qux}`}</>;
-};
+  return <>{`both ${page.props.baz} and ${page.props.qux}`}</>
+}
 
 export default () => {
   return (
@@ -31,14 +31,11 @@ export default () => {
         <Qux />
       </Deferred>
 
-      <Deferred
-        data={["baz", "qux"]}
-        fallback={<div>Loading baz and qux...</div>}
-      >
+      <Deferred data={['baz', 'qux']} fallback={<div>Loading baz and qux...</div>}>
         <Both />
       </Deferred>
 
       <Link href="/deferred-props/page-2">Page 2</Link>
     </>
-  );
-};
+  )
+}

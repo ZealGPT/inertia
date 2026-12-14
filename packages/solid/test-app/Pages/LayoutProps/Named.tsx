@@ -1,6 +1,6 @@
-import { Link } from "@inertiajs/solid";
-import AppLayout from "../../Layouts/AppLayout";
-import ContentLayout from "../../Layouts/ContentLayout";
+import { Link } from '@inertiajs/solid'
+import AppLayout from '../../Layouts/AppLayout'
+import ContentLayout from '../../Layouts/ContentLayout'
 
 const Named = () => {
   return (
@@ -14,15 +14,12 @@ const Named = () => {
         <Link href="/layout-props/basic">Go to Basic Page</Link>
       </nav>
     </div>
-  );
-};
+  )
+}
 
 Named.layout = {
-  app: [
-    AppLayout,
-    { title: "Named Layouts Page", showSidebar: true, theme: "light" },
-  ],
-  content: [ContentLayout, { padding: "xl", maxWidth: "2xl" }],
-};
+  app: [AppLayout, { title: 'Named Layouts Page', showSidebar: true, theme: 'light' }],
+  content: [ContentLayout, { padding: 'xl', maxWidth: '2xl' }],
+}
 
-export default Named;
+export default Named

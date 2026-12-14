@@ -1,8 +1,8 @@
-import { Link, WhenMounted } from "@inertiajs/solid";
-import WhenMountedChild from "@/Components/WhenMountedChild";
-import WhenMountedFallback from "@/Components/WhenMountedFallback";
+import { Link, WhenMounted } from '@inertiajs/solid'
+import WhenMountedChild from '@/Components/WhenMountedChild'
+import WhenMountedFallback from '@/Components/WhenMountedFallback'
 
-const clientPath = () => window.location.pathname;
+const clientPath = () => window.location.pathname
 
 export default () => (
   <div>
@@ -21,4 +21,4 @@ export default () => (
       Revisit
     </Link>
   </div>
-);
+)

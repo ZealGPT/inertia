@@ -1,11 +1,9 @@
-import { Link } from "@inertiajs/solid";
+import { Link } from '@inertiajs/solid'
 
 export default () => {
   return (
     <div>
-      <span class="text">
-        This is the links page that demonstrates inertia-link methods
-      </span>
+      <span class="text">This is the links page that demonstrates inertia-link methods</span>
 
       <Link method="get" href="/dump/get" class="get">
         GET Link
@@ -25,16 +23,12 @@ export default () => {
       <Link as="button" method="query" href="/dump/query" class="query">
         QUERY Link
       </Link>
-      <Link as="button" href={{ url: "/dump/post", method: "post" }}>
+      <Link as="button" href={{ url: '/dump/post', method: 'post' }}>
         OBJECT Link
       </Link>
-      <Link
-        as="button"
-        href={{ url: "/dump/post", method: "post" }}
-        method="put"
-      >
+      <Link as="button" href={{ url: '/dump/post', method: 'post' }} method="put">
         OBJECT METHOD OVERRIDE Link
       </Link>
     </div>
-  );
-};
+  )
+}

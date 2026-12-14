@@ -1,18 +1,18 @@
-import { Deferred, usePage } from "@inertiajs/solid";
+import { Deferred, usePage } from '@inertiajs/solid'
 
-type Props = { alpha?: string; beta?: string };
+type Props = { alpha?: string; beta?: string }
 
 const Alpha = () => {
-  const page = usePage<Props>();
+  const page = usePage<Props>()
 
-  return <>{page.props.alpha}</>;
-};
+  return <>{page.props.alpha}</>
+}
 
 const Beta = () => {
-  const page = usePage<Props>();
+  const page = usePage<Props>()
 
-  return <>{page.props.beta}</>;
-};
+  return <>{page.props.beta}</>
+}
 
 export default () => {
   return (
@@ -25,5 +25,5 @@ export default () => {
         <Beta />
       </Deferred>
     </>
-  );
-};
+  )
+}

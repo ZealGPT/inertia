@@ -1,16 +1,16 @@
-import { Deferred, Link, usePage } from "@inertiajs/solid";
+import { Deferred, Link, usePage } from '@inertiajs/solid'
 
 const Foo = () => {
-  const page = usePage<{ foo?: { text: string } }>();
+  const page = usePage<{ foo?: { text: string } }>()
 
-  return <>{page.props.foo?.text}</>;
-};
+  return <>{page.props.foo?.text}</>
+}
 
 const Bar = () => {
-  const page = usePage<{ bar?: { text: string } }>();
+  const page = usePage<{ bar?: { text: string } }>()
 
-  return <>{page.props.bar?.text}</>;
-};
+  return <>{page.props.bar?.text}</>
+}
 
 export default () => {
   return (
@@ -29,5 +29,5 @@ export default () => {
         Page 3
       </Link>
     </>
-  );
-};
+  )
+}

@@ -1,4 +1,4 @@
-import { Head } from "@inertiajs/solid";
+import { Head } from '@inertiajs/solid'
 
 export default (props: { title: string }) => {
   return (
@@ -8,5 +8,5 @@ export default (props: { title: string }) => {
         <p>Head title escaping test</p>
       </div>
     </>
-  );
-};
+  )
+}

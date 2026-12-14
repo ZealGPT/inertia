@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/solid";
+import { Link } from '@inertiajs/solid'
 
 export default () => (
   <div>
@@ -9,4 +9,4 @@ export default () => (
       Second
     </Link>
   </div>
-);
+)

@@ -1,15 +1,15 @@
-import { useForm } from "@inertiajs/solid";
+import { useForm } from '@inertiajs/solid'
 
 export default () => {
-  const form = useForm("set-data-then-post-remember", {
-    code: "initial",
-    name: "initial-name",
-  });
+  const form = useForm('set-data-then-post-remember', {
+    code: 'initial',
+    name: 'initial-name',
+  })
 
   const handleSetAndPost = () => {
-    form.setData("code", "remembered-code");
-    form.post("/dump/post");
-  };
+    form.setData('code', 'remembered-code')
+    form.post('/dump/post')
+  }
 
   return (
     <div>
@@ -18,5 +18,5 @@ export default () => {
         Set and POST
       </button>
     </div>
-  );
-};
+  )
+}

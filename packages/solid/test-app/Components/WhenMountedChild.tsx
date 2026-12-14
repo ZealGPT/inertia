@@ -1,16 +1,16 @@
-import { createSignal, onSettled } from "solid-js";
-import { counts } from "./whenMountedCounts";
+import { createSignal, onSettled } from 'solid-js'
+import { counts } from './whenMountedCounts'
 
 const WhenMountedChild = () => {
-  const [status, setStatus] = createSignal<"pending" | "ready">("pending");
-  const [count, setCount] = createSignal(0);
-  const mounts = ++counts.childMounts;
+  const [status, setStatus] = createSignal<'pending' | 'ready'>('pending')
+  const [count, setCount] = createSignal(0)
+  const mounts = ++counts.childMounts
 
   onSettled(() => {
-    const timer = setTimeout(() => setStatus("ready"), 100);
+    const timer = setTimeout(() => setStatus('ready'), 100)
 
-    return () => clearTimeout(timer);
-  });
+    return () => clearTimeout(timer)
+  })
 
   return (
     <div>
@@ -22,7 +22,7 @@ const WhenMountedChild = () => {
         Increment
       </button>
     </div>
-  );
-};
+  )
+}
 
-export default WhenMountedChild;
+export default WhenMountedChild

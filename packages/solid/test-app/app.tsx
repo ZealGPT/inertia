@@ -1,78 +1,72 @@
-import type { HttpClient, HttpClientOptions, Page } from "@inertiajs/core";
-import { axiosAdapter, type VisitOptions } from "@inertiajs/core";
-import {
-  createInertiaApp,
-  router,
-  type ResolvedComponent,
-} from "@inertiajs/solid";
-import type { JSX } from "@solidjs/web";
-import AppLayout from "./Layouts/AppLayout";
-import DefaultLayout from "./Layouts/DefaultLayout";
-import { WithAppContext } from "./Pages/SSR/WithApp";
+import type { HttpClient, HttpClientOptions, Page } from '@inertiajs/core'
+import { axiosAdapter, type VisitOptions } from '@inertiajs/core'
+import { createInertiaApp, router, type ResolvedComponent } from '@inertiajs/solid'
+import type { JSX } from '@solidjs/web'
+import AppLayout from './Layouts/AppLayout'
+import DefaultLayout from './Layouts/DefaultLayout'
+import { WithAppContext } from './Pages/SSR/WithApp'
 
-window.testing = { Inertia: router };
-window.resolverReceivedPage = null as Page | null;
+window.testing = { Inertia: router }
+window.resolverReceivedPage = null as Page | null
 
-const params = new URLSearchParams(window.location.search);
+const params = new URLSearchParams(window.location.search)
 
 function getHttpConfig(): HttpClient | HttpClientOptions | undefined {
-  const customXsrf = params.get("customXsrf");
+  const customXsrf = params.get('customXsrf')
 
   if (customXsrf) {
-    return { xsrfCookieName: customXsrf, xsrfHeaderName: `X-${customXsrf}` };
+    return { xsrfCookieName: customXsrf, xsrfHeaderName: `X-${customXsrf}` }
   }
 
-  if (import.meta.env.VITE_HTTP_CLIENT === "axios") {
-    return axiosAdapter();
+  if (import.meta.env.VITE_HTTP_CLIENT === 'axios') {
+    return axiosAdapter()
   }
 
-  return undefined;
+  return undefined
 }
 
 createInertiaApp({
   page: window.initialPage,
   resolve: async (name, page) => {
-    const pages = import.meta.glob<ResolvedComponent>("./Pages/**/*.tsx", {
+    const pages = import.meta.glob<ResolvedComponent>('./Pages/**/*.tsx', {
       eager: true,
-    });
+    })
 
     if (page) {
-      window.resolverReceivedPage = page;
+      window.resolverReceivedPage = page
     }
 
-    if (name === "DeferredProps/InstantReload") {
+    if (name === 'DeferredProps/InstantReload') {
       // Add small delay to ensure the component is loaded after the initial page load
       // This is for projects that don't use { eager: true } in import.meta.glob
-      await new Promise((resolve) => setTimeout(resolve, 50));
+      await new Promise((resolve) => setTimeout(resolve, 50))
     }
 
-    if (name === "Visits/InterruptedVisitHeld") {
+    if (name === 'Visits/InterruptedVisitHeld') {
       // Held like a slow lazy chunk, so a newer visit can start while this component is still resolving
-      await new Promise(
-        (resolve) => (window.releaseHeldComponent = () => resolve(null)),
-      );
+      await new Promise((resolve) => (window.releaseHeldComponent = () => resolve(null)))
     }
 
-    return pages[`./Pages/${name}.tsx`];
+    return pages[`./Pages/${name}.tsx`]
   },
   progress: {
     delay: 0,
-    color: "red",
+    color: 'red',
   },
   http: getHttpConfig(),
-  ...(params.has("withAppDefaults") && {
+  ...(params.has('withAppDefaults') && {
     defaults: {
       visitOptions: (href: string, options: VisitOptions) => {
         return {
-          headers: { ...options.headers, "X-From-App-Defaults": "test" },
-        };
+          headers: { ...options.headers, 'X-From-App-Defaults': 'test' },
+        }
       },
     },
   }),
-  ...(params.has("withDefaultLayout") && {
+  ...(params.has('withDefaultLayout') && {
     layout: () => DefaultLayout,
   }),
-  ...(params.has("withAnonymousDefaultLayout") && {
+  ...(params.has('withAnonymousDefaultLayout') && {
     layout: () => (props: { children: JSX.Element }) => (
       <div id="default-layout">
         <span>Default Layout</span>
@@ -80,48 +74,46 @@ createInertiaApp({
       </div>
     ),
   }),
-  ...(params.has("withDefaultAppLayout") && {
+  ...(params.has('withDefaultAppLayout') && {
     layout: () => AppLayout,
   }),
-  ...(params.has("withDefaultLayoutCallback") && {
+  ...(params.has('withDefaultLayoutCallback') && {
     layout: (name: string) => {
-      if (name.startsWith("DefaultLayout/CallbackExcluded")) {
-        return null;
+      if (name.startsWith('DefaultLayout/CallbackExcluded')) {
+        return null
       }
-      return DefaultLayout;
+      return DefaultLayout
     },
   }),
-  ...(params.has("withServerHead") && {
+  ...(params.has('withServerHead') && {
     serverHead: true,
   }),
-  ...(params.has("withServerHeadCallback") && {
+  ...(params.has('withServerHeadCallback') && {
     serverHead: (page) => page.props.head as string[],
   }),
-  ...(params.has("withServerHeadProp") && {
-    serverHead: "metaTags",
+  ...(params.has('withServerHeadProp') && {
+    serverHead: 'metaTags',
   }),
-  ...(params.get("popover") === "false" && {
+  ...(params.get('popover') === 'false' && {
     progress: { popover: false },
   }),
-  ...(params.has("nonce") && {
-    nonce:
-      params.get("nonce") === "default" ? "test-default-nonce" : "test-nonce",
+  ...(params.has('nonce') && {
+    nonce: params.get('nonce') === 'default' ? 'test-default-nonce' : 'test-nonce',
   }),
   // Solid hydrates by matching the component tree, so pages rendered by the `withApp`
   // server entry (ssr-auto.tsx) need the same wrapper in the browser
-  ...(window.location.pathname.startsWith("/ssr-auto") && {
+  ...(window.location.pathname.startsWith('/ssr-auto') && {
     withApp(app: () => JSX.Element, { page }: { page: Page }) {
       const value = {
-        injected: "injected-via-withApp",
-        locale: (page.props.locale as string | undefined) ?? "unknown",
+        injected: 'injected-via-withApp',
+        locale: (page.props.locale as string | undefined) ?? 'unknown',
         component: page.component,
-      };
+      }
 
-      return <WithAppContext value={value}>{app()}</WithAppContext>;
+      return <WithAppContext value={value}>{app()}</WithAppContext>
     },
   }),
-  ...(params.has("withTitleCallback") && {
-    title: (title, page) =>
-      [title, page.props.titleSuffix].filter(Boolean).join(" | "),
+  ...(params.has('withTitleCallback') && {
+    title: (title, page) => [title, page.props.titleSuffix].filter(Boolean).join(' | '),
   }),
-});
+})

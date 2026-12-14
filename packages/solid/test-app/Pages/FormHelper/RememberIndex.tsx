@@ -1,10 +1,10 @@
-import { Link } from "@inertiajs/solid";
-import { For } from "solid-js";
+import { Link } from '@inertiajs/solid'
+import { For } from 'solid-js'
 
 interface User {
-  id: number;
-  name: string;
-  email: string;
+  id: number
+  name: string
+  email: string
 }
 
 export default (props: { users: User[] }) => {
@@ -15,13 +15,11 @@ export default (props: { users: User[] }) => {
         <For each={props.users}>
           {(user) => (
             <li>
-              <Link href={`/remember/users/${user.id}/edit`}>
-                Edit {user.name}
-              </Link>
+              <Link href={`/remember/users/${user.id}/edit`}>Edit {user.name}</Link>
             </li>
           )}
         </For>
       </ul>
     </div>
-  );
-};
+  )
+}

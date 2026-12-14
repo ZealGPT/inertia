@@ -1,5 +1,5 @@
-import { Link } from "@inertiajs/solid";
-import AppLayout from "../../Layouts/AppLayout";
+import { Link } from '@inertiajs/solid'
+import AppLayout from '../../Layouts/AppLayout'
 
 const Callback = () => {
   return (
@@ -11,12 +11,12 @@ const Callback = () => {
         <Link href="/layout-props/basic">Go to Basic Page</Link>
       </nav>
     </div>
-  );
-};
+  )
+}
 
 Callback.layout = (props: { userName: string }) => [
   AppLayout,
-  { title: "Profile: " + props.userName, showSidebar: false },
-];
+  { title: 'Profile: ' + props.userName, showSidebar: false },
+]
 
-export default Callback;
+export default Callback

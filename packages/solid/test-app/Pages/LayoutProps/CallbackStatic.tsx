@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/solid";
+import { Link } from '@inertiajs/solid'
 
 const CallbackStatic = () => {
   return (
@@ -9,12 +9,12 @@ const CallbackStatic = () => {
         <Link href="/layout-props/basic">Go to Basic Page</Link>
       </nav>
     </div>
-  );
-};
+  )
+}
 
 CallbackStatic.layout = () => ({
-  title: "Static Callback Title",
+  title: 'Static Callback Title',
   showSidebar: false,
-});
+})
 
-export default CallbackStatic;
+export default CallbackStatic

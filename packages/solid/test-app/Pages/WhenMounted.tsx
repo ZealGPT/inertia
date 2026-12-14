@@ -1,6 +1,6 @@
-import { Link, WhenMounted } from "@inertiajs/solid";
-import WhenMountedChild from "@/Components/WhenMountedChild";
-import WhenMountedFallback from "@/Components/WhenMountedFallback";
+import { Link, WhenMounted } from '@inertiajs/solid'
+import WhenMountedChild from '@/Components/WhenMountedChild'
+import WhenMountedFallback from '@/Components/WhenMountedFallback'
 
 export default () => (
   <div>
@@ -21,4 +21,4 @@ export default () => (
       Leave
     </Link>
   </div>
-);
+)

@@ -1,12 +1,12 @@
-import { useForm } from "@inertiajs/solid";
+import { useForm } from '@inertiajs/solid'
 
 export default () => {
   const form = useForm({
-    name: "",
-    email: "",
+    name: '',
+    email: '',
   })
-    .withPrecognition("query", "/precognition/default")
-    .setValidationTimeout(100);
+    .withPrecognition('query', '/precognition/default')
+    .setValidationTimeout(100)
 
   return (
     <div>
@@ -17,11 +17,11 @@ export default () => {
           value={form.data.name}
           name="name"
           placeholder="Name"
-          onInput={(e) => form.setData("name", e.currentTarget.value)}
-          onBlur={() => form.validate("name")}
+          onInput={(e) => form.setData('name', e.currentTarget.value)}
+          onBlur={() => form.validate('name')}
         />
-        {form.invalid("name") && <p>{form.errors.name}</p>}
-        {form.valid("name") && <p>Name is valid!</p>}
+        {form.invalid('name') && <p>{form.errors.name}</p>}
+        {form.valid('name') && <p>Name is valid!</p>}
       </div>
 
       <div>
@@ -29,11 +29,11 @@ export default () => {
           value={form.data.email}
           name="email"
           placeholder="Email"
-          onInput={(e) => form.setData("email", e.currentTarget.value)}
-          onBlur={() => form.validate("email")}
+          onInput={(e) => form.setData('email', e.currentTarget.value)}
+          onBlur={() => form.validate('email')}
         />
-        {form.invalid("email") && <p>{form.errors.email}</p>}
-        {form.valid("email") && <p>Email is valid!</p>}
+        {form.invalid('email') && <p>{form.errors.email}</p>}
+        {form.valid('email') && <p>Email is valid!</p>}
       </div>
 
       {form.validating && <p>Validating...</p>}
@@ -42,5 +42,5 @@ export default () => {
         Submit
       </button>
     </div>
-  );
-};
+  )
+}

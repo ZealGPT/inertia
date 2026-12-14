@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/solid";
+import { Link } from '@inertiajs/solid'
 
 const StaticObject = () => {
   return (
@@ -9,12 +9,12 @@ const StaticObject = () => {
         <Link href="/layout-props/basic">Go to Basic Page</Link>
       </nav>
     </div>
-  );
-};
+  )
+}
 
 StaticObject.layout = {
-  title: "Static Object Title",
+  title: 'Static Object Title',
   showSidebar: false,
-};
+}
 
-export default StaticObject;
+export default StaticObject

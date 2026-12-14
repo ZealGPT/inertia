@@ -1,5 +1,5 @@
-import { Link } from "@inertiajs/solid";
-import PageLayout from "@/Layouts/PageLayout";
+import { Link } from '@inertiajs/solid'
+import PageLayout from '@/Layouts/PageLayout'
 
 const WithOwnLayout = () => {
   return (
@@ -7,9 +7,9 @@ const WithOwnLayout = () => {
       <span id="text">DefaultLayout/WithOwnLayout</span>
       <Link href="/default-layout">Back to Index</Link>
     </div>
-  );
-};
+  )
+}
 
-WithOwnLayout.layout = [PageLayout];
+WithOwnLayout.layout = [PageLayout]
 
-export default WithOwnLayout;
+export default WithOwnLayout

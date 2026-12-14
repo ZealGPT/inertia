@@ -1,5 +1,5 @@
-import { Link } from "@inertiajs/solid";
-import SiteLayout from "@/Layouts/SiteLayout";
+import { Link } from '@inertiajs/solid'
+import SiteLayout from '@/Layouts/SiteLayout'
 
 const PageA = () => {
   return (
@@ -7,9 +7,9 @@ const PageA = () => {
       <span class="text">Simple Persistent Layout - Page A</span>
       <Link href="/persistent-layouts/array-arrow/simple/page-b">Page B</Link>
     </div>
-  );
-};
+  )
+}
 
-PageA.layout = [SiteLayout];
+PageA.layout = [SiteLayout]
 
-export default PageA;
+export default PageA

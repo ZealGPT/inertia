@@ -1,26 +1,23 @@
-import { Link } from "@inertiajs/solid";
-import { createEffect, createSignal } from "solid-js";
+import { Link } from '@inertiajs/solid'
+import { createEffect, createSignal } from 'solid-js'
 
-export default (props: {
-  nestedA: { count: number };
-  nestedB: { date: number };
-}) => {
-  const [effectACount, setEffectACount] = createSignal(0);
-  const [effectBCount, setEffectBCount] = createSignal(0);
+export default (props: { nestedA: { count: number }; nestedB: { date: number } }) => {
+  const [effectACount, setEffectACount] = createSignal(0)
+  const [effectBCount, setEffectBCount] = createSignal(0)
 
   createEffect(
     () => props.nestedA.count,
     () => {
-      setEffectACount((count) => count + 1);
+      setEffectACount((count) => count + 1)
     },
-  );
+  )
 
   createEffect(
     () => props.nestedB.date,
     () => {
-      setEffectBCount((count) => count + 1);
+      setEffectBCount((count) => count + 1)
     },
-  );
+  )
 
   return (
     <div>
@@ -33,5 +30,5 @@ export default (props: {
         Submit and redirect back
       </Link>
     </div>
-  );
-};
+  )
+}

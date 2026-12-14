@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/solid";
+import { Link } from '@inertiajs/solid'
 
 const CallbackDefault = () => {
   return (
@@ -9,12 +9,12 @@ const CallbackDefault = () => {
         <Link href="/layout-props/basic">Go to Basic Page</Link>
       </nav>
     </div>
-  );
-};
+  )
+}
 
 CallbackDefault.layout = (props: { userName: string }) => ({
-  title: "Profile: " + props.userName,
+  title: 'Profile: ' + props.userName,
   showSidebar: false,
-});
+})
 
-export default CallbackDefault;
+export default CallbackDefault

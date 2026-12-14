@@ -38,15 +38,15 @@
  * In development, it exports the render function directly for the Vite dev server.
  */
 
-import type { FrameworkConfig } from "../types";
+import type { FrameworkConfig } from '../types'
 
 export const config: FrameworkConfig = {
   // Package name used to detect Solid usage via import statements
-  package: "@inertiajs/solid",
+  package: '@inertiajs/solid',
 
   // Solid components can use either .tsx (TypeScript) or .jsx
   // The plugin tries .tsx first, then falls back to .jsx
-  extensions: [".tsx", ".jsx"],
+  extensions: ['.tsx', '.jsx'],
 
   // Solid components are exported as `export default`, so we need to extract .default
   extractDefault: true,
@@ -75,4 +75,4 @@ if (import.meta.env.PROD) {
 
 export default renderPage
 `,
-};
+}

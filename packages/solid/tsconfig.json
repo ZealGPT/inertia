@@ -22,7 +22,7 @@
     "noUnusedParameters": true,
     "preserveConstEnums": true,
     "removeComments": true,
-    
+
     "strict": true
   }
 }

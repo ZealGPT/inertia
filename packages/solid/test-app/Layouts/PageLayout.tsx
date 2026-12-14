@@ -1,4 +1,4 @@
-import type { JSX } from "@solidjs/web";
+import type { JSX } from '@solidjs/web'
 
 export default (props: { children?: JSX.Element }) => {
   return (
@@ -6,5 +6,5 @@ export default (props: { children?: JSX.Element }) => {
       <span>Page Layout</span>
       {props.children}
     </div>
-  );
-};
+  )
+}

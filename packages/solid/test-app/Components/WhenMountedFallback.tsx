@@ -1,9 +1,9 @@
-import { counts } from "./whenMountedCounts";
+import { counts } from './whenMountedCounts'
 
 const WhenMountedFallback = () => {
-  counts.fallbackRenders++;
+  counts.fallbackRenders++
 
-  return <p id="when-mounted-fallback">Loading widget...</p>;
-};
+  return <p id="when-mounted-fallback">Loading widget...</p>
+}
 
-export default WhenMountedFallback;
+export default WhenMountedFallback

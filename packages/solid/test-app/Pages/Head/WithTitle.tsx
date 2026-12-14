@@ -1,4 +1,4 @@
-import { Head } from "@inertiajs/solid";
+import { Head } from '@inertiajs/solid'
 
 export default () => {
   return (
@@ -14,5 +14,5 @@ export default () => {
         <p>Tests title element as a child instead of using title prop</p>
       </div>
     </>
-  );
-};
+  )
+}

@@ -1,4 +1,4 @@
-import { Head, Link } from "@inertiajs/solid";
+import { Head, Link } from '@inertiajs/solid'
 
 export default () => {
   return (
@@ -26,5 +26,5 @@ export default () => {
         </Link>
       </div>
     </>
-  );
-};
+  )
+}

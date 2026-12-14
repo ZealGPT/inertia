@@ -1,21 +1,21 @@
-import { useForm } from "@inertiajs/solid";
-import { createEffect, Show } from "solid-js";
+import { useForm } from '@inertiajs/solid'
+import { createEffect, Show } from 'solid-js'
 
 export default () => {
-  const form = useForm({ name: "" });
-  let renderCount = 0;
+  const form = useForm({ name: '' })
+  let renderCount = 0
 
-  renderCount++;
+  renderCount++
 
   // The effect only depends on the stable `post` reference, so it runs once
   createEffect(
     () => form.post,
     (post) => {
-      post("/form-helper/stable-reference", {
+      post('/form-helper/stable-reference', {
         preserveState: true,
-      });
+      })
     },
-  );
+  )
 
   return (
     <div>
@@ -28,5 +28,5 @@ export default () => {
         <div id="was-successful">Was successful</div>
       </Show>
     </div>
-  );
-};
+  )
+}

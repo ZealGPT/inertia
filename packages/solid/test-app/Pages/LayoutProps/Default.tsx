@@ -1,5 +1,5 @@
-import { Link } from "@inertiajs/solid";
-import AppLayout from "../../Layouts/AppLayout";
+import { Link } from '@inertiajs/solid'
+import AppLayout from '../../Layouts/AppLayout'
 
 const Default = () => {
   return (
@@ -11,9 +11,9 @@ const Default = () => {
         <Link href="/layout-props/static">Go to Static Page</Link>
       </nav>
     </div>
-  );
-};
+  )
+}
 
-Default.layout = AppLayout;
+Default.layout = AppLayout
 
-export default Default;
+export default Default

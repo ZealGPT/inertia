@@ -1,37 +1,37 @@
-import { Head, Link, router } from "@inertiajs/solid";
+import { Head, Link, router } from '@inertiajs/solid'
 
 export default (props: { example: string }) => {
   const visitsMethod = (e: MouseEvent) => {
-    e.preventDefault();
-    router.visit("/visits/method");
-  };
+    e.preventDefault()
+    router.visit('/visits/method')
+  }
 
   const visitsReplace = (e: MouseEvent) => {
-    e.preventDefault();
-    router.get("/visits/replace");
-  };
+    e.preventDefault()
+    router.get('/visits/replace')
+  }
 
   const redirect = (e: MouseEvent) => {
-    e.preventDefault();
-    router.post("/redirect");
-  };
+    e.preventDefault()
+    router.post('/redirect')
+  }
 
   const redirectExternal = (e: MouseEvent) => {
-    e.preventDefault();
-    router.post("/redirect-external");
-  };
+    e.preventDefault()
+    router.post('/redirect-external')
+  }
 
   const redirectHash = (e: MouseEvent) => {
-    e.preventDefault();
-    router.get("/redirect-hash");
-  };
+    e.preventDefault()
+    router.get('/redirect-hash')
+  }
 
   const redirectHashPost = (e: MouseEvent) => {
-    e.preventDefault();
-    router.post("/redirect-hash");
-  };
+    e.preventDefault()
+    router.post('/redirect-hash')
+  }
 
-  window._inertia_props = props;
+  window._inertia_props = props
 
   return (
     <>
@@ -71,11 +71,7 @@ export default (props: { example: string }) => {
           Manual Redirect visit
         </a>
 
-        <Link
-          href="/redirect-external"
-          method="post"
-          class="links-redirect-external"
-        >
+        <Link href="/redirect-external" method="post" class="links-redirect-external">
           External Redirect Link
         </Link>
 
@@ -87,11 +83,7 @@ export default (props: { example: string }) => {
           Manual Hash Redirect visit
         </a>
 
-        <a
-          href="#"
-          onClick={redirectHashPost}
-          class="visits-redirect-hash-post"
-        >
+        <a href="#" onClick={redirectHashPost} class="visits-redirect-hash-post">
           Manual Hash Redirect POST visit
         </a>
 
@@ -102,14 +94,10 @@ export default (props: { example: string }) => {
         <Link href="/links/as-element" class="link-targets-self" target="_self">
           Target _self
         </Link>
-        <Link
-          href="/links/as-element"
-          class="link-targets-blank"
-          target="_blank"
-        >
+        <Link href="/links/as-element" class="link-targets-blank" target="_blank">
           Target _blank
         </Link>
       </div>
     </>
-  );
-};
+  )
+}

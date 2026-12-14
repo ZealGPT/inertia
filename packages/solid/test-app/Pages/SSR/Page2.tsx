@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/solid";
+import { Link } from '@inertiajs/solid'
 
 export default (props: { navigatedTo: boolean }) => (
   <div>
@@ -9,4 +9,4 @@ export default (props: { navigatedTo: boolean }) => (
       Go back
     </Link>
   </div>
-);
+)

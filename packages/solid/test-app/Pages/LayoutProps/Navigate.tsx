@@ -1,5 +1,5 @@
-import { Link } from "@inertiajs/solid";
-import AppLayout from "../../Layouts/AppLayout";
+import { Link } from '@inertiajs/solid'
+import AppLayout from '../../Layouts/AppLayout'
 
 const Navigate = () => {
   return (
@@ -9,17 +9,12 @@ const Navigate = () => {
       <p>Title should be "Navigate Page", sidebar hidden, theme dark.</p>
 
       <nav>
-        <Link href="/layout-props/basic">
-          Go to Basic Page (props should reset)
-        </Link>
+        <Link href="/layout-props/basic">Go to Basic Page (props should reset)</Link>
       </nav>
     </div>
-  );
-};
+  )
+}
 
-Navigate.layout = [
-  AppLayout,
-  { title: "Navigate Page", showSidebar: false, theme: "dark" },
-];
+Navigate.layout = [AppLayout, { title: 'Navigate Page', showSidebar: false, theme: 'dark' }]
 
-export default Navigate;
+export default Navigate

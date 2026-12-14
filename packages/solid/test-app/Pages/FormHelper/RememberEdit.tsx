@@ -1,17 +1,17 @@
-import { useForm } from "@inertiajs/solid";
-import { untrack } from "solid-js";
+import { useForm } from '@inertiajs/solid'
+import { untrack } from 'solid-js'
 
 interface User {
-  id: number;
-  name: string;
-  email: string;
+  id: number
+  name: string
+  email: string
 }
 
 export default (props: { user: User }) => {
-  const form = useForm("EditUserForm", {
+  const form = useForm('EditUserForm', {
     name: untrack(() => props.user.name),
     email: untrack(() => props.user.email),
-  });
+  })
 
   return (
     <div>
@@ -19,21 +19,13 @@ export default (props: { user: User }) => {
       <form>
         <div>
           <label>Name:</label>
-          <input
-            type="text"
-            value={form.data.name}
-            onInput={(e) => form.setData("name", e.currentTarget.value)}
-          />
+          <input type="text" value={form.data.name} onInput={(e) => form.setData('name', e.currentTarget.value)} />
         </div>
         <div>
           <label>Email:</label>
-          <input
-            type="email"
-            value={form.data.email}
-            onInput={(e) => form.setData("email", e.currentTarget.value)}
-          />
+          <input type="email" value={form.data.email} onInput={(e) => form.setData('email', e.currentTarget.value)} />
         </div>
       </form>
     </div>
-  );
-};
+  )
+}

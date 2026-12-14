@@ -1,162 +1,160 @@
-import { type ReloadOptions, router } from "@inertiajs/core";
-import { Dynamic, type JSX } from "@solidjs/web";
-import { get } from "es-toolkit/compat";
-import { createComponent, createEffect, createMemo, onCleanup } from "solid-js";
-import { createCell, renderSlot } from "./reactive";
-import usePage from "./usePage";
+import { type ReloadOptions, router } from '@inertiajs/core'
+import { Dynamic, type JSX } from '@solidjs/web'
+import { get } from 'es-toolkit/compat'
+import { createComponent, createEffect, createMemo, onCleanup } from 'solid-js'
+import { createCell, renderSlot } from './reactive'
+import usePage from './usePage'
 
 interface WhenVisibleSlotProps {
   /** Reactive, read it where it is used instead of destructuring. */
-  readonly fetching: boolean;
+  readonly fetching: boolean
 }
 
 interface WhenVisibleProps {
-  children?: JSX.Element | ((props: WhenVisibleSlotProps) => JSX.Element);
-  fallback?: JSX.Element | (() => JSX.Element);
-  data?: string | string[];
-  params?: ReloadOptions;
-  buffer?: number;
-  as?: string;
-  always?: boolean;
+  children?: JSX.Element | ((props: WhenVisibleSlotProps) => JSX.Element)
+  fallback?: JSX.Element | (() => JSX.Element)
+  data?: string | string[]
+  params?: ReloadOptions
+  buffer?: number
+  as?: string
+  always?: boolean
 }
 
 export default function WhenVisible(props: WhenVisibleProps): JSX.Element {
-  const page = usePage();
+  const page = usePage()
 
   const keys = createMemo(() => {
-    const data = props.data;
+    const data = props.data
 
-    return data ? (Array.isArray(data) ? data : [data]) : [];
-  });
+    return data ? (Array.isArray(data) ? data : [data]) : []
+  })
 
-  const propsAreLoaded = () =>
-    keys().length > 0 &&
-    keys().every((key) => get(page.props, key) !== undefined);
+  const propsAreLoaded = () => keys().length > 0 && keys().every((key) => get(page.props, key) !== undefined)
 
-  const loaded = createCell(propsAreLoaded());
-  const fetching = createCell(false);
-  let element: HTMLElement | undefined;
-  let observer: IntersectionObserver | null = null;
+  const loaded = createCell(propsAreLoaded())
+  const fetching = createCell(false)
+  let element: HTMLElement | undefined
+  let observer: IntersectionObserver | null = null
 
   const getReloadParams = (): Partial<ReloadOptions> => {
     const reloadParams: Partial<ReloadOptions> = {
       preserveErrors: true,
       ...props.params,
-    };
-
-    if (props.data) {
-      reloadParams.only = keys();
     }
 
-    return reloadParams;
-  };
+    if (props.data) {
+      reloadParams.only = keys()
+    }
+
+    return reloadParams
+  }
 
   const registerObserver = () => {
-    observer?.disconnect();
+    observer?.disconnect()
 
     if (!element) {
-      return;
+      return
     }
 
     observer = new IntersectionObserver(
       (entries) => {
         if (!entries[0].isIntersecting) {
-          return;
+          return
         }
 
         if (fetching.peek()) {
-          return;
+          return
         }
 
         if (!props.always && loaded.peek()) {
-          return;
+          return
         }
 
-        fetching.set(true);
+        fetching.set(true)
 
-        const reloadParams = getReloadParams();
+        const reloadParams = getReloadParams()
 
         router.reload({
           ...reloadParams,
           onStart: (e) => {
-            fetching.set(true);
-            reloadParams.onStart?.(e);
+            fetching.set(true)
+            reloadParams.onStart?.(e)
           },
           onFinish: (e) => {
-            loaded.set(true);
-            fetching.set(false);
-            reloadParams.onFinish?.(e);
+            loaded.set(true)
+            fetching.set(false)
+            reloadParams.onFinish?.(e)
 
             if (!props.always) {
-              observer?.disconnect();
+              observer?.disconnect()
             }
           },
-        });
+        })
       },
       {
         rootMargin: `${props.buffer || 0}px`,
       },
-    );
+    )
 
-    observer.observe(element);
-  };
+    observer.observe(element)
+  }
 
   // Keep `loaded` in sync when the props arrive (or disappear) through another visit
   createEffect(
     () => (keys().length > 0 ? propsAreLoaded() : null),
     (value) => {
       if (value !== null) {
-        loaded.set(value);
+        loaded.set(value)
       }
     },
-  );
+  )
 
   createEffect(
     () => [props.always ?? false, loaded(), props.buffer] as const,
     ([always, isLoaded]) => {
       if (isLoaded && !always) {
-        observer?.disconnect();
+        observer?.disconnect()
 
-        return;
+        return
       }
 
-      registerObserver();
+      registerObserver()
     },
-  );
+  )
 
-  onCleanup(() => observer?.disconnect());
+  onCleanup(() => observer?.disconnect())
 
   const slotProps: WhenVisibleSlotProps = {
     get fetching() {
-      return fetching();
+      return fetching()
     },
-  };
+  }
 
   const content = createMemo(() => {
     if (loaded()) {
-      return renderSlot(props.children, slotProps);
+      return renderSlot(props.children, slotProps)
     }
 
-    const fallback = props.fallback;
+    const fallback = props.fallback
 
-    return typeof fallback === "function" ? fallback() : (fallback ?? null);
-  });
+    return typeof fallback === 'function' ? fallback() : (fallback ?? null)
+  })
 
-  const showWrapper = createMemo(() => (props.always ?? false) || !loaded());
+  const showWrapper = createMemo(() => (props.always ?? false) || !loaded())
 
   return createMemo(() => {
     if (!showWrapper()) {
-      return content();
+      return content()
     }
 
     return createComponent(Dynamic, {
       get component() {
-        return props.as ?? "div";
+        return props.as ?? 'div'
       },
       ref: (el: HTMLElement) => (element = el),
       get children() {
-        return content();
+        return content()
       },
-    } as any);
-  }) as unknown as JSX.Element;
+    } as any)
+  }) as unknown as JSX.Element
 }

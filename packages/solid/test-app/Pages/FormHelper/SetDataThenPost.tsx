@@ -1,39 +1,39 @@
-import { useForm } from "@inertiajs/solid";
+import { useForm } from '@inertiajs/solid'
 
 export default () => {
-  const form = useForm({ code: "initial", name: "initial-name" });
+  const form = useForm({ code: 'initial', name: 'initial-name' })
 
   const handleSetAndPost = () => {
-    form.setData("code", "123456");
-    form.post("/dump/post");
-  };
+    form.setData('code', '123456')
+    form.post('/dump/post')
+  }
 
   const handleDirty = () => {
-    form.setData("code", "dirty");
-  };
+    form.setData('code', 'dirty')
+  }
 
   const handleResetAndPost = () => {
-    form.reset();
-    form.post("/dump/post");
-  };
+    form.reset()
+    form.post('/dump/post')
+  }
 
   const handlePartialResetAndPost = () => {
-    form.setData("code", "changed-code");
-    form.setData("name", "changed-name");
-    form.reset("code");
-    form.post("/dump/post");
-  };
+    form.setData('code', 'changed-code')
+    form.setData('name', 'changed-name')
+    form.reset('code')
+    form.post('/dump/post')
+  }
 
   const handleFunctionalSetAndPost = () => {
-    form.setData((prev) => ({ ...prev, code: "functional-code" }));
-    form.post("/dump/post");
-  };
+    form.setData((prev) => ({ ...prev, code: 'functional-code' }))
+    form.post('/dump/post')
+  }
 
   const handleTwoSetAndPost = () => {
-    form.setData("code", "first-code");
-    form.setData("name", "second-name");
-    form.post("/dump/post");
-  };
+    form.setData('code', 'first-code')
+    form.setData('name', 'second-name')
+    form.post('/dump/post')
+  }
 
   return (
     <div>
@@ -48,21 +48,15 @@ export default () => {
       <button onClick={handleResetAndPost} class="reset-and-post">
         Reset and POST
       </button>
-      <button
-        onClick={handlePartialResetAndPost}
-        class="partial-reset-and-post"
-      >
+      <button onClick={handlePartialResetAndPost} class="partial-reset-and-post">
         Partial reset and POST
       </button>
-      <button
-        onClick={handleFunctionalSetAndPost}
-        class="functional-set-and-post"
-      >
+      <button onClick={handleFunctionalSetAndPost} class="functional-set-and-post">
         Functional set and POST
       </button>
       <button onClick={handleTwoSetAndPost} class="two-set-and-post">
         Two set and POST
       </button>
     </div>
-  );
-};
+  )
+}

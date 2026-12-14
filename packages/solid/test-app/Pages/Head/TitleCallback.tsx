@@ -1,4 +1,4 @@
-import { Head, Link, router } from "@inertiajs/solid";
+import { Head, Link, router } from '@inertiajs/solid'
 
 export default (props: { titleSuffix?: string }) => {
   return (
@@ -9,11 +9,9 @@ export default (props: { titleSuffix?: string }) => {
 
       <Link href="/head/reactive">Go to reactive</Link>
 
-      <button onClick={() => router.replaceProp("titleSuffix", "replaced")}>
-        Replace prop
-      </button>
+      <button onClick={() => router.replaceProp('titleSuffix', 'replaced')}>Replace prop</button>
 
-      <p>Current suffix: {props.titleSuffix ?? "none"}</p>
+      <p>Current suffix: {props.titleSuffix ?? 'none'}</p>
     </>
-  );
-};
+  )
+}

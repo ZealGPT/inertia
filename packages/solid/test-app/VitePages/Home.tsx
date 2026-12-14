@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/solid";
+import { Link } from '@inertiajs/solid'
 
 export default (props: { example: string }) => {
   return (
@@ -9,5 +9,5 @@ export default (props: { example: string }) => {
         Go to Props
       </Link>
     </div>
-  );
-};
+  )
+}
