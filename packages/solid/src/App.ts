@@ -20,9 +20,11 @@ import {
   createSignal,
   createStore,
   flush,
+  getOwner,
   merge,
   onCleanup,
   reconcile,
+  runWithOwner,
   untrack,
 } from 'solid-js'
 import HeadContext from './HeadContext'
@@ -32,7 +34,13 @@ import { isServer } from './reactive'
 import { type SolidComponent, type SolidPageHandlerArgs } from './types'
 
 export interface InertiaAppProps<SharedProps extends PageProps = PageProps> {
-  children?: (options: { Component: SolidComponent; props: PageProps; key: number | null }) => JSX.Element
+  children?: (options: {
+    Component: SolidComponent
+    props: PageProps
+    key: number | null
+    /** Renders the page inside its layouts, the way the app does without a `children` callback. */
+    renderPage: () => JSX.Element
+  }) => JSX.Element
   initialPage: Page<SharedProps>
   initialComponent?: SolidComponent
   resolveComponent?: (name: string, page?: Page) => SolidComponent | Promise<SolidComponent>
@@ -294,6 +302,13 @@ export default function App<SharedProps extends PageProps = PageProps>(
   }
 
   const renderCustom = (render: NonNullable<InertiaAppProps['children']>): JSX.Element => {
+    // The default tree is created once, under an owner that outlives the callback, so
+    // layouts stay persistent when the callback runs again for the next page
+    const owner = getOwner()
+    let pageTree: JSX.Element | undefined
+
+    const renderPage = () => (pageTree ??= runWithOwner(owner, () => renderLevel(0)))
+
     return createMemo(() => {
       const { component, key } = current()
 
@@ -301,7 +316,7 @@ export default function App<SharedProps extends PageProps = PageProps>(
         return null
       }
 
-      return untrack(() => render({ Component: component, props: page.props, key }))
+      return untrack(() => render({ Component: component, props: page.props, key, renderPage }))
     }) as unknown as JSX.Element
   }
 

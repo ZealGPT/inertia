@@ -9,6 +9,7 @@ import {
   isUrlMethodPair,
   mergeDataIntoQueryString,
   type Method,
+  observeFormChanges,
   resetFormFields,
   resolveUrlMethodPairComponent,
   UseFormUtils,
@@ -161,13 +162,15 @@ export default function Form<TForm extends object = Record<string, any>>(props: 
     },
   )
 
-  const updateDirtyState = (event: Event) => {
-    if (event.type === 'reset' && (event as CustomEvent).detail?.[FormComponentResetSymbol]) {
+  const updateDirtyState = (event?: Event) => {
+    const isReset = event?.type === 'reset'
+
+    if (isReset && (event as CustomEvent).detail?.[FormComponentResetSymbol]) {
       // When the form is reset programmatically, prevent native reset behavior
       event.preventDefault()
     }
 
-    isDirty.set(event.type === 'reset' ? false : !isEqual(getData(), formDataToObject(defaultData)))
+    isDirty.set(isReset ? false : !isEqual(getData(), formDataToObject(defaultData)))
   }
 
   const formEvents: Array<keyof HTMLElementEventMap> = ['input', 'change', 'reset']
@@ -179,7 +182,11 @@ export default function Form<TForm extends object = Record<string, any>>(props: 
 
     formEvents.forEach((e) => formElement?.addEventListener(e, updateDirtyState))
 
+    // Hidden and controlled inputs change without dispatching input or change events
+    const stopObservingChanges = formElement ? observeFormChanges(formElement, () => updateDirtyState()) : undefined
+
     return () => {
+      stopObservingChanges?.()
       formEvents.forEach((e) => formElement?.removeEventListener(e, updateDirtyState))
 
       if (props.cancelOnUnmount) {

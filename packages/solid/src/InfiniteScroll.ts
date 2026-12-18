@@ -104,6 +104,8 @@ export default function InfiniteScroll(props: ComponentProps): JSX.Element {
 
   const [loadingPrevious, setLoadingPrevious] = createSignal(false)
   const [loadingNext, setLoadingNext] = createSignal(false)
+  const [failedPrevious, setFailedPrevious] = createSignal(false)
+  const [failedNext, setFailedNext] = createSignal(false)
   const [requestCount, setRequestCount] = createSignal(0)
   const [hasPreviousPage, setHasPreviousPage] = createSignal(untrack(() => !!scrollProp()?.previousPage))
   const [hasNextPage, setHasNextPage] = createSignal(untrack(() => !!scrollProp()?.nextPage))
@@ -192,12 +194,19 @@ export default function InfiniteScroll(props: ComponentProps): JSX.Element {
         getScrollableParent: () => resolved.scrollableParent,
 
         // Callbacks
-        onBeforePreviousRequest: () => setLoadingPrevious(true),
-        onBeforeNextRequest: () => setLoadingNext(true),
+        onBeforePreviousRequest: () => {
+          setLoadingPrevious(true)
+          setFailedPrevious(false)
+        },
+        onBeforeNextRequest: () => {
+          setLoadingNext(true)
+          setFailedNext(false)
+        },
         // Flushed right away so the loading indicator is gone before the core
         // restores the scroll position
-        onCompletePreviousRequest: ({ completed }) => {
+        onCompletePreviousRequest: ({ completed, failed }) => {
           setLoadingPrevious(false)
+          setFailedPrevious(failed)
 
           if (completed) {
             syncStateFromDataManager()
@@ -205,8 +214,9 @@ export default function InfiniteScroll(props: ComponentProps): JSX.Element {
 
           flush()
         },
-        onCompleteNextRequest: ({ completed }) => {
+        onCompleteNextRequest: ({ completed, failed }) => {
           setLoadingNext(false)
+          setFailedNext(failed)
 
           if (completed) {
             syncStateFromDataManager()
@@ -214,7 +224,11 @@ export default function InfiniteScroll(props: ComponentProps): JSX.Element {
 
           flush()
         },
-        onDataReset: syncStateFromDataManager,
+        onDataReset: () => {
+          setFailedPrevious(false)
+          setFailedNext(false)
+          syncStateFromDataManager()
+        },
       })
 
       setInfiniteScroll(() => instance)
@@ -274,12 +288,16 @@ export default function InfiniteScroll(props: ComponentProps): JSX.Element {
 
   const actionSlotProps = (
     loading: () => boolean,
+    failed: () => boolean,
     autoMode: () => boolean,
     hasMore: () => boolean,
     fetch: InfiniteScrollActionSlotProps['fetch'],
   ): InfiniteScrollActionSlotProps => ({
     get loading() {
       return loading()
+    },
+    get failed() {
+      return failed()
     },
     fetch,
     get autoMode() {
@@ -297,6 +315,12 @@ export default function InfiniteScroll(props: ComponentProps): JSX.Element {
     get loadingNext() {
       return loadingNext()
     },
+    get failedPrevious() {
+      return failedPrevious()
+    },
+    get failedNext() {
+      return failedNext()
+    },
     get hasPrevious() {
       return hasPreviousPage()
     },
@@ -305,11 +329,11 @@ export default function InfiniteScroll(props: ComponentProps): JSX.Element {
     },
   })
 
-  const exposedPrevious = actionSlotProps(loadingPrevious, headerAutoMode, hasPreviousPage, () =>
+  const exposedPrevious = actionSlotProps(loadingPrevious, failedPrevious, headerAutoMode, hasPreviousPage, () =>
     infiniteScroll()?.dataManager.fetchPrevious(),
   )
 
-  const exposedNext = actionSlotProps(loadingNext, footerAutoMode, hasNextPage, () =>
+  const exposedNext = actionSlotProps(loadingNext, failedNext, footerAutoMode, hasNextPage, () =>
     infiniteScroll()?.dataManager.fetchNext(),
   )
 
@@ -322,6 +346,15 @@ export default function InfiniteScroll(props: ComponentProps): JSX.Element {
     },
     get loadingNext() {
       return loadingNext()
+    },
+    get failed() {
+      return failedPrevious() || failedNext()
+    },
+    get failedPrevious() {
+      return failedPrevious()
+    },
+    get failedNext() {
+      return failedNext()
     },
   }
 

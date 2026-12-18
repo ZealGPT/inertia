@@ -27,6 +27,12 @@ export default (props: { user: { name: string; email: string }; items: string[];
       <Link href="/ssr/when-mounted" data-testid="to-when-mounted-link">
         Navigate to WhenMounted page
       </Link>
+      <Link href="/ssr/page2" data={{ page: 2 }} data-testid="data-link">
+        Navigate with data
+      </Link>
+      <Link href="./page2" data={{ page: 2 }} data-testid="relative-data-link">
+        Navigate relatively with data
+      </Link>
     </div>
   )
 }

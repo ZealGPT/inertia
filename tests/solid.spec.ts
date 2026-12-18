@@ -78,3 +78,17 @@ test('an arrow function component works as a layout inside an array', async ({ p
   await expect(page.locator('#layout h1')).toHaveText('Arrow layout in an array')
   await expect(page.locator('#layout #page')).toHaveText('Array layout page')
 })
+
+test('a form input whose value attribute changes without events updates the dirty state', async ({ page }) => {
+  await page.goto('/form-component/controlled-input')
+
+  await expect(page.getByText('Form is clean')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Select Netherlands' }).click()
+  await expect(page.locator('#country')).toHaveValue('nl')
+  await expect(page.getByText('Form is dirty')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Clear country' }).click()
+  await expect(page.locator('#country')).toHaveValue('')
+  await expect(page.getByText('Form is clean')).toBeVisible()
+})

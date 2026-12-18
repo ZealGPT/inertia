@@ -192,7 +192,7 @@ test.describe('layout props', () => {
   })
 
   test('it passes layout props to a page that the children callback renders with renderPage', async ({ page }) => {
-    test.skip(process.env.PACKAGE !== 'react', 'React-only test')
+    test.skip(!['react', 'solid'].includes(process.env.PACKAGE!), 'React and Solid only')
 
     await page.goto('/layout-props/basic?withChildrenRenderPage')
 

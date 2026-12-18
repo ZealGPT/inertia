@@ -2,7 +2,7 @@ import type { HttpClient, HttpClientOptions, Page } from '@inertiajs/core'
 import { axiosAdapter, type VisitOptions } from '@inertiajs/core'
 import { createInertiaApp, router, type ResolvedComponent } from '@inertiajs/solid'
 import { echo } from '@inertiajs/solid/echo'
-import type { JSX } from '@solidjs/web'
+import { render, type JSX } from '@solidjs/web'
 import { resolveFakeEcho } from './fakeEcho'
 import { fakeLiveTransport } from './fakeLiveTransport'
 import AppLayout from './Layouts/AppLayout'
@@ -129,6 +129,12 @@ createInertiaApp({
       return <WithAppContext value={value}>{app()}</WithAppContext>
     },
   }),
+  // `setup` and `withApp` exclude each other in the options type, the two never apply together
+  ...((params.has('withChildrenRenderPage') && {
+    setup({ el, App, props }: { el: HTMLElement; App: any; props: any }) {
+      render(() => <App {...props}>{(options: any) => <div id="app-children">{options.renderPage()}</div>}</App>, el)
+    },
+  }) as {}),
   ...(params.has('withTitleCallback') && {
     title: (title, page) => [title, page.props.titleSuffix].filter(Boolean).join(' | '),
   }),
