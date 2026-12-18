@@ -1,6 +1,6 @@
 {
   "name": "@inertiajs/solid",
-  "version": "3.11.0",
+  "version": "3.12.0",
   "license": "MIT",
   "description": "The SolidJS adapter for Inertia.js",
   "homepage": "https://inertiajs.com/",
