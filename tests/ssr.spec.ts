@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { consoleMessages, pageLoads } from './support'
 
 const SSR_SERVER_PORT = 13714
-const SSR_AUTO_PORTS: Record<string, number> = { vue3: 13718, react: 13719, svelte: 13720 }
+const SSR_AUTO_PORTS: Record<string, number> = { vue3: 13718, react: 13719, svelte: 13720, solid: 13722 }
 const SSR_AUTO_SERVER_PORT = SSR_AUTO_PORTS[process.env.PACKAGE || 'vue3']
 
 test.describe('SSR', () => {
@@ -19,6 +19,8 @@ test.describe('SSR', () => {
       expect(html).toContain('Item 3')
       expect(html).toMatch(/Count:.*42/)
       expect(html).toMatch(/URL:.*\/ssr\/page1/)
+      expect(html).toContain('href="/ssr/page2?page=2"')
+      expect(html).toContain('href="./page2?page=2"')
     })
 
     test('hydrates correctly after initial SSR load', async ({ page }) => {
@@ -30,6 +32,10 @@ test.describe('SSR', () => {
       await expect(page.getByTestId('user-name')).toHaveText('Name: John Doe')
       await expect(page.getByTestId('count')).toHaveText('Count: 42')
       await expect(page.getByTestId('page-url')).toHaveText('URL: /ssr/page1')
+      await expect(page.getByTestId('relative-data-link')).toHaveJSProperty(
+        'href',
+        new URL('/ssr/page2?page=2', page.url()).href,
+      )
 
       expect(consoleMessages.errors).toHaveLength(0)
     })
@@ -209,6 +215,31 @@ test.describe('Head title escaping', () => {
     const html = await response.text()
 
     expect(html).toContain('<title data-inertia="">SSR Head Title | From Props</title>')
+  })
+
+  test('it passes the decoded title to titleCallback and escapes its return value during SSR', async ({ page }) => {
+    const response = await page.request.get('/ssr/head-title-encoding?withTitleCallback')
+    const html = await response.text()
+
+    expect(html).toContain('<title data-inertia="">Tom &amp; Jerry&#39;s | R&amp;amp;D</title>')
+  })
+})
+
+test.describe('Head children in the SSR output', () => {
+  // Hydration would re-append the managed tags and hide a broken SSR head
+  test.use({ javaScriptEnabled: false })
+
+  test.beforeEach(() => {
+    test.skip(process.env.PACKAGE === 'svelte', 'Svelte adapter has no Head component')
+  })
+
+  test('it keeps the tags in a fragment and the tags after it in the head', async ({ page }) => {
+    await page.goto('/ssr/head-with-fragment')
+
+    await expect(page.locator('head meta[name="before-fragment"]')).toHaveCount(1)
+    await expect(page.locator('head meta[name="in-fragment-a"]')).toHaveCount(1)
+    await expect(page.locator('head meta[name="in-fragment-b"]')).toHaveCount(1)
+    await expect(page.locator('head meta[name="after-fragment"]')).toHaveCount(1)
   })
 })
 
